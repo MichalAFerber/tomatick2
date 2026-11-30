@@ -3,11 +3,11 @@ module github.com/MichalAFerber/tomatick2
 go 1.26.0
 
 require (
-	fyne.io/fyne/v2 v2.8.2
+	fyne.io/fyne/v2 v2.8.3
 	fyne.io/systray v1.12.3-0.20260810170012-af4e8e793ec4
 	golang.design/x/hotkey v0.6.4
 	golang.org/x/sys v0.50.0
-	modernc.org/sqlite v1.62.0
+	modernc.org/sqlite v1.63.0
 )
 
 require (
