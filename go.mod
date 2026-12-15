@@ -6,7 +6,7 @@ require (
 	fyne.io/fyne/v2 v2.8.4
 	fyne.io/systray v1.12.3-0.20260810170012-af4e8e793ec4
 	golang.design/x/hotkey v0.6.4
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 	modernc.org/sqlite v1.64.0
 )
 
