@@ -153,6 +153,11 @@ Its source is in [`site/`](site/), and
 [`deploy.yml`](.github/workflows/deploy.yml) publishes it to GitHub Pages on
 every push to `main`.
 
+## Deviations
+
+- §4—Cloudflare Pages is the default host—the site is on GitHub Pages by the owner's decision, because `tomatick.us` is being retired—2026-12-19—permanent
+- §12—every hosted deployment ships the header set—GitHub Pages can't send custom headers, so the CSP and the referrer policy are meta tags; `frame-ancestors`, `X-Frame-Options`, `X-Content-Type-Options`, `Permissions-Policy`, COOP, and CORP aren't sent, and GitHub's `Access-Control-Allow-Origin: *` stays—2026-12-19—permanent
+
 ## Credits
 
 | Component | License | Used for |
