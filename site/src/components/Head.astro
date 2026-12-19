@@ -30,12 +30,11 @@ const fullTitle = title.includes(SITE.name) ? title : `${title} · ${SITE.name}`
 // policy, so framing cannot be refused here. §12
 const csp = [
   "default-src 'none'",
-  "script-src 'self' 'unsafe-inline' https://plausible.thompsonblack.us https://challenges.cloudflare.com",
+  "script-src 'self' 'unsafe-inline' https://plausible.thompsonblack.us",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  'connect-src https://plausible.thompsonblack.us https://mailer.thompsonblack.us',
-  'frame-src https://challenges.cloudflare.com',
+  'connect-src https://plausible.thompsonblack.us',
   "manifest-src 'self'",
   "base-uri 'none'",
   "form-action 'none'",
