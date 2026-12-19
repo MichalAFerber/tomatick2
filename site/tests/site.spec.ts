@@ -41,10 +41,16 @@ for (const path of PAGES) {
     const resp = await page.goto(path, { waitUntil: 'load' });
     expect(resp?.status(), `HTTP status for ${path}`).toBe(200);
 
-    // Real CSP header is served and strict.
-    const csp = resp?.headers()['content-security-policy'] || '';
-    expect(csp, `CSP on ${path}`).toContain("default-src 'none'");
-    expect(csp).not.toContain("'unsafe-eval'");
+    // The CSP is in the page, because GitHub Pages sends none, and it is strict.
+    expect(resp?.headers()['content-security-policy']).toBeUndefined();
+    const csp = page.locator('head > meta[http-equiv="Content-Security-Policy"]');
+    await expect(csp).toHaveCount(1);
+    await expect(csp).toHaveAttribute('content', /^default-src 'none'; /);
+    await expect(csp).not.toHaveAttribute('content', /'unsafe-eval'/);
+    // A <meta> policy governs only what follows it.
+    await expect(
+      page.locator(':is(script, style, link):has(~ meta[http-equiv="Content-Security-Policy"])'),
+    ).toHaveCount(0);
 
     // Exactly one h1, and a canonical that names this page on the production host.
     await expect(page.locator('h1')).toHaveCount(1);
@@ -63,6 +69,22 @@ for (const path of PAGES) {
     expect(resourceFailures, `broken resources on ${path}: ${resourceFailures.join(' | ')}`).toEqual([]);
   });
 }
+
+// Presence is not enforcement: a misplaced or malformed <meta> policy is ignored
+// in silence. Load something it forbids and require the browser to refuse.
+test('the CSP is enforced', async ({ page }) => {
+  await page.goto('./');
+  const blocked = await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        document.addEventListener('securitypolicyviolation', (e) => resolve(e.effectiveDirective));
+        const img = new Image();
+        img.onerror = () => setTimeout(() => resolve('not blocked'), 500);
+        img.src = 'https://blocked.invalid/x.png';
+      }),
+  );
+  expect(blocked).toBe('img-src');
+});
 
 test('footer carries the exact ❤️ credit line and Octocat', async ({ page }) => {
   await page.goto('./');
