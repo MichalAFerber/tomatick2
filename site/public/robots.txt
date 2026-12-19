@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tomatick.us/sitemap-index.xml
+Sitemap: https://michalaferber.github.io/tomatick2/sitemap-index.xml

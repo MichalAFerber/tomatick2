@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TomatoLogo from '../components/TomatoLogo.astro';
-import { SITE } from '../consts';
+import { SITE, withBase } from '../consts';
 
 const features = [
   { icon: '⏱', title: 'Timer', body: 'Natural durations — 25m, 1h30m, 90s, 2:30. Live M:SS countdown right in the menu bar. It keeps ringing until you dismiss it.' },
@@ -41,7 +41,7 @@ const badges = ['Open source', 'MIT licensed', 'macOS · Windows · Linux', 'Sin
       </p>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
         <a href={SITE.releases} target="_blank" rel="noopener" class="btn btn-primary text-lg">↓ Download</a>
-        <a href="/docs/" class="btn text-lg">Quick Start</a>
+        <a href={withBase('/docs/')} class="btn text-lg">Quick Start</a>
       </div>
       <ul class="mt-8 flex flex-wrap items-center justify-center gap-2.5" aria-label="Highlights">
         {badges.map((b) => <li class="badge">{b}</li>)}

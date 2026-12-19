@@ -147,8 +147,11 @@ internal/
 
 ## Website
 
-The product site lives at **[tomatick.us](https://tomatick.us)** (source still
-in the [Python repo](https://github.com/MichalAFerber/tomatick/tree/main/site)).
+The product site lives at
+**[michalaferber.github.io/tomatick2](https://michalaferber.github.io/tomatick2/)**.
+Its source is in [`site/`](site/), and
+[`deploy.yml`](.github/workflows/deploy.yml) publishes it to GitHub Pages on
+every push to `main`.
 
 ## Credits
 
