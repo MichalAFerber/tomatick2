@@ -26,13 +26,14 @@ export default defineConfig({
   retries: 0,
   reporter: [['list']],
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    // The trailing slash matters: tests go to './docs/', and '/docs/' would leave the site.
+    baseURL: `http://localhost:${PORT}/tomatick2/`,
     launchOptions: { executablePath: resolveChrome() },
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     command: 'node tests/serve-with-headers.mjs',
-    url: `http://localhost:${PORT}/`,
+    url: `http://localhost:${PORT}/tomatick2/`,
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
     env: { PORT: String(PORT) },

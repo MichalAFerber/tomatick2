@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../consts';
+import { SITE, absoluteUrl, withBase } from '../consts';
 
 interface Props {
   title: string;
@@ -19,8 +19,8 @@ const {
   noindex = false,
 } = Astro.props;
 
-const canonical = new URL(path, SITE.url).href;
-const ogImage = new URL(SITE.ogImage, SITE.url).href;
+const canonical = absoluteUrl(path);
+const ogImage = absoluteUrl(SITE.ogImage);
 // Suffix the brand only when the title does not already carry it. An exact-match
 // guard let "Tomatick — …" through and rendered "Tomatick — … · Tomatick".
 const fullTitle = title.includes(SITE.name) ? title : `${title} · ${SITE.name}`;
@@ -62,11 +62,11 @@ const jsonLd =
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
 <!-- Favicons: SVG brand icon (single source of truth) + fallbacks. §11 -->
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" />
-<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+<link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
+<link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+<link rel="manifest" href={withBase('/site.webmanifest')} />
+<link rel="sitemap" href={withBase('/sitemap-index.xml')} />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
@@ -102,4 +102,4 @@ const jsonLd =
 </script>
 
 <!-- Plausible (self-hosted). §8 -->
-<script defer data-domain={SITE.domain} src={SITE.plausibleSrc}></script>
+<script defer data-domain={SITE.plausibleDomain} src={SITE.plausibleSrc}></script>

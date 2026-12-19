@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
 import GitHubMark from '../components/GitHubMark.astro';
-import { SITE, SUPPORT_EMAIL, MAILER_PRODUCT } from '../consts';
+import { SITE, SUPPORT_EMAIL, MAILER_PRODUCT, withBase } from '../consts';
 ---
 
 <Base
@@ -17,7 +17,7 @@ import { SITE, SUPPORT_EMAIL, MAILER_PRODUCT } from '../consts';
     <div class="card mt-10">
       <h2 class="text-xl">Before you write</h2>
       <p class="muted mt-2 text-[15px] leading-relaxed">
-        Check the <a href="/docs/" class="link-accent">documentation</a>—most questions are answered
+        Check the <a href={withBase('/docs/')} class="link-accent">documentation</a>—most questions are answered
         there. Prefer email? Write to <strong>{SUPPORT_EMAIL}</strong>—we typically respond within
         24–48 hours.
       </p>

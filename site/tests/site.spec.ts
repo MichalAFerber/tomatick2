@@ -1,6 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 
-const PAGES = ['/', '/docs/', '/privacy/', '/terms/'];
+// Relative to baseURL, which ends in the project page's path, /tomatick2/.
+const PAGES = ['./', './docs/', './contact/', './privacy/', './terms/'];
+const PRODUCTION = 'https://michalaferber.github.io/tomatick2/';
 
 // Only the self-hosted Plausible instance is allowed to be unreachable in this
 // sandbox (§15 analytics noise = pass). Everything else must load. We split
@@ -44,9 +46,12 @@ for (const path of PAGES) {
     expect(csp, `CSP on ${path}`).toContain("default-src 'none'");
     expect(csp).not.toContain("'unsafe-eval'");
 
-    // Exactly one h1, canonical present.
+    // Exactly one h1, and a canonical that names this page on the production host.
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      new URL(path, PRODUCTION).href,
+    );
 
     // No Google Fonts anywhere. §1
     const html = await page.content();
@@ -60,7 +65,7 @@ for (const path of PAGES) {
 }
 
 test('footer carries the exact ❤️ credit line and Octocat', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const footer = page.locator('footer');
   await expect(footer).toContainText('Created with ❤️ by');
   await expect(footer).toContainText('Michal Ferber');
@@ -69,13 +74,13 @@ test('footer carries the exact ❤️ credit line and Octocat', async ({ page })
 });
 
 test('header links to the repo and offers a download', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('header a[href*="github.com/MichalAFerber/tomatick"]')).not.toHaveCount(0);
   await expect(page.locator('a[href*="/releases"]')).not.toHaveCount(0);
 });
 
 test('theme toggle flips and persists', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const html = page.locator('html');
   const toggle = page.locator('#theme-toggle');
   await toggle.click();
@@ -88,15 +93,57 @@ test('theme toggle flips and persists', async ({ page }) => {
 });
 
 test('unknown URL returns branded 404', async ({ page }) => {
-  const resp = await page.goto('/definitely-not-a-page/');
+  const resp = await page.goto('./definitely-not-a-page/');
   expect(resp?.status()).toBe(404);
   await expect(page.locator('h1')).toContainText('404');
 });
 
 test('SEO essentials present on home', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og\.png$/);
+  await page.goto('./');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${PRODUCTION}og.png`);
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
   await expect(page.locator('meta[name="twitter:creator"]')).toHaveAttribute('content', '@michalaferber');
   await expect(page.locator('script[type="application/ld+json"]')).not.toHaveCount(0);
+});
+
+// At a project page a root-relative "/docs/" leaves the site, and nothing in the
+// build says so. Follow every reference each page makes to its own host.
+for (const path of [...PAGES, './404.html']) {
+  test(`${path} keeps every link and asset under the base path`, async ({ page, request, baseURL }) => {
+    await page.goto(path);
+    const urls = await page
+      .locator('a[href], link[href], [src]')
+      .evaluateAll((els) => els.map((el) => (el as HTMLAnchorElement).href || (el as HTMLImageElement).src));
+    const own = [...new Set(urls)]
+      .map((u) => u.replace(PRODUCTION, baseURL!))
+      .filter((u) => new URL(u).origin === new URL(baseURL!).origin);
+    expect(own.length).toBeGreaterThan(8);
+    for (const url of own) {
+      expect(url.startsWith(baseURL!), `${url} is outside ${baseURL}`).toBe(true);
+      expect((await request.get(url)).status(), url).toBe(200);
+    }
+  });
+}
+
+// The files crawlers read carry absolute URLs that nothing on the page exercises.
+for (const file of ['sitemap-index.xml', 'sitemap.xml', 'robots.txt', 'llms.txt', '.well-known/security.txt']) {
+  test(`${file} lists only URLs this site serves`, async ({ request, baseURL }) => {
+    const body = await (await request.get(file)).text();
+    const urls = body.match(/https:\/\/michalaferber\.github\.io[^\s)<]*/g) ?? [];
+    expect(urls.length).toBeGreaterThan(0);
+    for (const url of urls) {
+      expect(url.startsWith(PRODUCTION), `${url} is outside ${PRODUCTION}`).toBe(true);
+      expect((await request.get(url.replace(PRODUCTION, baseURL!))).status(), url).toBe(200);
+    }
+  });
+}
+
+test('web manifest resolves inside the base path', async ({ request, baseURL }) => {
+  const manifestUrl = new URL('site.webmanifest', baseURL).href;
+  const manifest = await (await request.get(manifestUrl)).json();
+  expect(new URL(manifest.start_url, manifestUrl).href).toBe(baseURL);
+  expect(new URL(manifest.scope, manifestUrl).href).toBe(baseURL);
+  for (const { src } of manifest.icons) {
+    expect((await request.get(new URL(src, manifestUrl).href)).status(), src).toBe(200);
+  }
 });

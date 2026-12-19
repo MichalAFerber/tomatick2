@@ -7,7 +7,7 @@
 > binary; distributed under the MIT license.
 
 ## Docs
-- [Quick Start](https://tomatick.us/docs/): install and use every feature — timer, stopwatch, pomodoro, alarms, presets, hotkey, Focus/DND, settings sync.
+- [Quick Start](https://michalaferber.github.io/tomatick2/docs/): install and use every feature — timer, stopwatch, pomodoro, alarms, presets, hotkey, Focus/DND, settings sync.
 
 Available for macOS (Apple Silicon), Windows (x86_64), and Linux (x86_64). All builds are unsigned.
 
@@ -16,5 +16,5 @@ Available for macOS (Apple Silicon), Windows (x86_64), and Linux (x86_64). All b
 - [Releases](https://github.com/MichalAFerber/tomatick2/releases): download the latest `.zip` (macOS), `.exe` (Windows), or `.tar.xz` (Linux).
 
 ## Policies
-- [Privacy Policy](https://tomatick.us/privacy/): local-only data; cookieless, self-hosted Plausible analytics on the site.
-- [Terms of Use](https://tomatick.us/terms/): MIT license terms; provided as-is.
+- [Privacy Policy](https://michalaferber.github.io/tomatick2/privacy/): local-only data; cookieless, self-hosted Plausible analytics on the site.
+- [Terms of Use](https://michalaferber.github.io/tomatick2/terms/): MIT license terms; provided as-is.
