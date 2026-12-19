@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../consts';
+import { SITE, absoluteUrl, withBase } from '../consts';
 
 interface Props {
   title: string;
@@ -19,11 +19,27 @@ const {
   noindex = false,
 } = Astro.props;
 
-const canonical = new URL(path, SITE.url).href;
-const ogImage = new URL(SITE.ogImage, SITE.url).href;
+const canonical = absoluteUrl(path);
+const ogImage = absoluteUrl(SITE.ogImage);
 // Suffix the brand only when the title does not already carry it. An exact-match
 // guard let "Tomatick — …" through and rendered "Tomatick — … · Tomatick".
 const fullTitle = title.includes(SITE.name) ? title : `${title} · ${SITE.name}`;
+
+// GitHub Pages sends no headers of ours, so the policy ships in the page, ahead of
+// every script and style it governs. Browsers ignore frame-ancestors in a <meta>
+// policy, so framing cannot be refused here. §12
+const csp = [
+  "default-src 'none'",
+  "script-src 'self' 'unsafe-inline' https://plausible.thompsonblack.us",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  'connect-src https://plausible.thompsonblack.us',
+  "manifest-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
 
 const jsonLd =
   schema === 'WebApplication'
@@ -50,6 +66,8 @@ const jsonLd =
       };
 ---
 <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content={csp} />
+<meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#f5402a" media="(prefers-color-scheme: light)" />
@@ -62,11 +80,11 @@ const jsonLd =
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
 <!-- Favicons: SVG brand icon (single source of truth) + fallbacks. §11 -->
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" />
-<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+<link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
+<link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+<link rel="manifest" href={withBase('/site.webmanifest')} />
+<link rel="sitemap" href={withBase('/sitemap-index.xml')} />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
@@ -102,4 +120,4 @@ const jsonLd =
 </script>
 
 <!-- Plausible (self-hosted). §8 -->
-<script defer data-domain={SITE.domain} src={SITE.plausibleSrc}></script>
+<script defer data-domain={SITE.plausibleDomain} src={SITE.plausibleSrc}></script>

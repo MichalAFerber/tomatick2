@@ -78,7 +78,7 @@ const og = `<!doctype html><html><head><meta charset="utf8">
 <body>
   <div class="top"><div class="mark">${favicon}</div><div class="name">Tomatick</div></div>
   <div class="tag">One menu bar icon. <b>Every timer you need.</b><br>Timer · Stopwatch · Alarm · Pomodoro for macOS.</div>
-  <div class="foot"><span class="pill">Open source · MIT</span><span>tomatick.us</span></div>
+  <div class="foot"><span class="pill">Open source · MIT</span><span>michalaferber.github.io/tomatick2</span></div>
 </body></html>`.replace('__FONTFACE__', fontFace);
 
 await shoot(og, 1200, 630, 'og.png');

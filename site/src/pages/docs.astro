@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../consts';
+import { SITE, withBase } from '../consts';
 ---
 <Base
   title="Quick Start"
@@ -142,7 +142,7 @@ Linux:    $XDG_DATA_HOME/Tomatick/ (or ~/.local/share/Tomatick/)
 
 ├── config.json     # all settings, presets, alarms
 └── history.db      # SQLite event history</code></pre>
-      <p>It never leaves your device. See the <a href="/privacy/">Privacy Policy</a> for the details.</p>
+      <p>It never leaves your device. See the <a href={withBase('/privacy/')}>Privacy Policy</a> for the details.</p>
 
       <p>Questions or bugs? See the <a href={SITE.repo} target="_blank" rel="noopener">GitHub repository</a>.</p>
     </div>

@@ -1,5 +1,5 @@
 ---
-import { SITE, NAV } from '../consts';
+import { SITE, NAV, withBase } from '../consts';
 import TomatoLogo from './TomatoLogo.astro';
 import GitHubMark from './GitHubMark.astro';
 const year = new Date().getFullYear(); // rendered at build time — never stale
@@ -8,7 +8,7 @@ const year = new Date().getFullYear(); // rendered at build time — never stale
   <div class="container-page py-12" style="padding-bottom: max(3rem, env(safe-area-inset-bottom));">
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
       <div class="lg:col-span-2">
-        <a href="/" class="flex items-center gap-2.5 font-display text-lg font-extrabold no-underline" style="color: var(--fg);">
+        <a href={withBase('/')} class="flex items-center gap-2.5 font-display text-lg font-extrabold no-underline" style="color: var(--fg);">
           <TomatoLogo class="h-8 w-8" />
           Tomatick
         </a>
