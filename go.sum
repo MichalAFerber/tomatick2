@@ -1,5 +1,5 @@
-fyne.io/fyne/v2 v2.8.4 h1:ItZvWxeSafIjAbd/6sOf1E5aKrI+FaHQU4zxYOv8IBI=
-fyne.io/fyne/v2 v2.8.4/go.mod h1:kmfyJRefPv3Eh4673sdOdPFPRTZygrWl/9lHmCWK/Rc=
+fyne.io/fyne/v2 v2.8.5 h1:3zHYuOS5AhZIEeiKG+QadgvYHqE5R9dxhl5GVUIZxvY=
+fyne.io/fyne/v2 v2.8.5/go.mod h1:kmfyJRefPv3Eh4673sdOdPFPRTZygrWl/9lHmCWK/Rc=
 fyne.io/systray v1.12.3-0.20260810170012-af4e8e793ec4 h1:149/+Wa5EsLLXfyj2pdTmvnQf2VIlgCIwSjcCTHYhIo=
 fyne.io/systray v1.12.3-0.20260810170012-af4e8e793ec4/go.mod h1:RVwqP9nYMo7h5zViCBHri2FgjXF7H2cub7MAq4NSoLs=
 github.com/BurntSushi/toml v1.6.0 h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=
@@ -78,8 +78,8 @@ github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu
 github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
 github.com/yuin/goldmark v1.8.2 h1:kEGpgqJXdgbkhcOgBxkC0X0PmoPG1ZyoZ117rDVp4zE=
 github.com/yuin/goldmark v1.8.2/go.mod h1:ip/1k0VRfGynBgxOz0yCqHrbZXhcjxyuS66Brc7iBKg=
-golang.design/x/hotkey v0.6.4 h1:lXzk2fIBuQRMuRbiSxJbLyeUbz865ieJhCObz3rqoaI=
-golang.design/x/hotkey v0.6.4/go.mod h1:+CUQy3N+t1b8HbhsDScVWWuUpXiRPNRIKugECCiW0Po=
+golang.design/x/hotkey v0.6.6 h1:AqRxz1ogMsb58tdBR5KkwF3ZCUibiYt+rf29fnfqxoU=
+golang.design/x/hotkey v0.6.6/go.mod h1:+CUQy3N+t1b8HbhsDScVWWuUpXiRPNRIKugECCiW0Po=
 golang.design/x/mainthread v0.3.0 h1:UwFus0lcPodNpMOGoQMe87jSFwbSsEY//CA7yVmu4j8=
 golang.design/x/mainthread v0.3.0/go.mod h1:vYX7cF2b3pTJMGM/hc13NmN6kblKnf4/IyvHeu259L0=
 golang.org/x/image v0.45.0 h1:FMb1nTbH5H9vF55SriQHgFw5GnNL9Jg6L25BwXKzhB0=
