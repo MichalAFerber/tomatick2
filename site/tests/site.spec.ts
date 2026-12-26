@@ -8,7 +8,7 @@ const PRODUCTION = 'https://michalaferber.github.io/tomatick2/';
 // sandbox (§15 analytics noise = pass). Everything else must load. We split
 // signals: console errors catch CSP violations ("Refused to…") and JS errors;
 // the network watch catches broken *local* assets (a 404 font would fail here).
-const PLAUSIBLE = 'plausible.thompsonblack.us';
+const PLAUSIBLE = 'plausible.tgwab.us';
 
 function watch(page: Page) {
   const consoleErrors: string[] = [];
