@@ -29,7 +29,7 @@ export const SITE = {
   // The site's name inside Plausible, not its address: the history is filed under it.
   plausibleDomain: 'tomatick.us',
   plausibleSrc:
-    'https://plausible.thompsonblack.us/js/script.outbound-links.file-downloads.tagged-events.js',
+    'https://plausible.tgwab.us/js/script.outbound-links.file-downloads.tagged-events.js',
   ogImage: '/og.png',
 } as const;
 
